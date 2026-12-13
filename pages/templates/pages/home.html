@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MemoHub</title>
+</head>
+<body>
+    <h1>MemoHub</h1>
+
+    <h2>My notes</h2>
+
+    <a href="{% url 'create_note' %}">Create a new note</a>
+
+    <form method="get" action="{% url 'search_notes' %}">
+        <input type="text" name="q" placeholder="Search notes">
+        <button type="submit">Search</button>
+    </form>
+
+    {% for note in notes %}
+        <div style="border: 1px solid black; padding: 10px; margin: 10px 0;">
+            <h3>{{ note.title }}</h3>
+            <a href="{% url 'view_note' note.id %}">View note</a>
+            <p>{{ note.content }}</p>
+            <small>{{ note.created_at }}</small>
+
+            <form method="post" action="{% url 'delete_note' note.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete note</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>You don't have any notes yet.</p>
+    {% endfor %}
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>

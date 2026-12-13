@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - MemoHub</title>
+</head>
+<body>
+    <h1>Log in to MemoHub</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Log in</button>
+    </form>
+
+    <a href="{% url 'register' %}">Create an account</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search results - MemoHub</title>
+</head>
+<body>
+    <h1>Search results</h1>
+
+    {% for note in notes %}
+        <div>
+            <h3>{{ note.1 }}</h3>
+            <p>{{ note.2 }}</p>
+        </div>
+    {% empty %}
+        <p>No notes found.</p>
+    {% endfor %}
+
+    <a href="{% url 'home' %}">Back to notes</a>
+</body>
+</html>

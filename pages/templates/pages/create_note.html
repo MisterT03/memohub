@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create note - MemoHub</title>
+</head>
+<body>
+    <h1>Create a new note</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save note</button>
+    </form>
+
+    <a href="{% url 'home' %}">Back to notes</a>
+</body>
+</html>

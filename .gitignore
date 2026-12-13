@@ -1,0 +1,6 @@
+db.sqlite3
+encryption.key
+__pycache__/
+*.py[cod]
+.venv/
+.env
